@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy"
+  content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' data:;
+    font-src 'self' data:;
+    connect-src 'self';
+  ">
+
+  <title>Fishdoro — Select</title>
+  <!--<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">-->
+  <link rel="stylesheet" href="title-bar.css" />
+  <link rel="stylesheet" href="timer-setting.css" />
+</head>
+<body>
+  <div class="root">
+    <div class="window-frame">
+      <!-- 1) Title bar -->
+      <div class="titlebar" style="-webkit-app-region: drag;">
+        <div class="app-title">Fishdoro</div>
+
+        <div class="decor-svg" aria-hidden="true">
+          <svg viewBox="0 0 100 32" preserveAspectRatio="none">
+            <g>
+              <!-- 4 garis, posisikan di Y integer supaya snap -->
+              <line x1="0" y1="4"  x2="100" y2="4"  />
+              <line x1="0" y1="12" x2="100" y2="12" />
+              <line x1="0" y1="20" x2="100" y2="20" />
+              <line x1="0" y1="28" x2="100" y2="28" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="win-controls" style="-webkit-app-region: no-drag;">
+          <!-- Minimize -->
+          <button class="win-btn" id="btn-min" aria-label="Minimize" title="Minimize">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <!-- garis minus -->
+              <path d="M5 12.5h14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/>
+            </svg>
+          </button>
+          <!-- Close -->
+          <button class="win-btn close" id="btn-close" aria-label="Close" title="Close">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <!-- tanda X -->
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/>
+            </svg>
+          </button>
+          
+        </div>
+      </div>
+      
+      <!-- 2) Main card (centered V+H) -->
+      <div class="main-card">
+        <div class="bg-animated"></div>
+        
+        <!-- a) Button Back -->
+        <div class="top-actions">
+          <div class="btn-frame" id="left-button">
+            <button class="btn primary" id="action-cancel" href="select.html">Cancel</button>
+          </div>
+        </div>
+
+        <!-- b) SETTING TIMER -->
+        <div class="settings" role="region" aria-label="settings selection">
+          <!-- Panel berbingkai -->
+          <div class="panel">
+            <!-- Work Duration -->
+            <div class="setting-group">
+                <div class="heading">
+                    <div class="title">Work Duration</div>
+                    <div class="slider-value" id="sv-work"></div>
+                </div>
+                <div class="slider custom-slider" data-key="workMin" data-min="5" data-max="60" data-step="1" data-unit="min">
+                    <input type="range" id="work-duration" min="5" max="60" step="1" value="25" class="sr-range" />
+                    <div class="slider-track">
+                      <div class="slider-fill"></div>
+                      <div class="slider-handle" role="slider" aria-valuemin="5" aria-valuemax="60" aria-valuenow="25" aria-label="Work Duration"></div>
+                    </div>
+                </div>
+                <!-- tick/hint manual -->
+                <div class="ticks">
+                    <div class="tick left">
+                        <span class="tick-label">5 min</span>
+                    </div>
+                    <div class="tick right">
+                        <span class="tick-label">60 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Short Break Duration -->
+            <div class="setting-group">
+                <div class="heading">
+                    <div class="title">Short Break <br> Duration</div>
+                    <div class="slider-value" id="sv-work"></div>
+                </div>
+                <div class="slider custom-slider" data-key="workMin" data-min="5" data-max="30" data-step="1" data-unit="min">
+                    <input type="range" id="short-break" min="1" max="30" step="1" value="5" class="sr-range"/>
+                    <div class="slider-track">
+                      <div class="slider-fill"></div>
+                      <div class="slider-handle" role="slider" aria-valuemin="5" aria-valuemax="30" aria-valuenow="5" aria-label="Short Break Duration"></div>
+                    </div>
+                </div>
+                <div class="ticks">
+                    <div class="tick left">
+                        <span class="tick-label">1 min</span>
+                    </div>
+                    <div class="tick right">
+                        <span class="tick-label">30 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Long Break Duration -->
+            <div class="setting-group">
+                <div class="heading">
+                    <div class="title">Long Break <br> Duration</div>
+                    <div class="slider-value" id="sv-work"></div>
+                </div>
+                <div class="slider custom-slider" data-key="workMin" data-min="5" data-max="45" data-step="1" data-unit="min">
+                    <input type="range" id="long-break" min="5" max="45" step="1" value="15" class="sr-range"/>
+                    <div class="slider-track">
+                      <div class="slider-fill"></div>
+                      <div class="slider-handle" role="slider" aria-valuemin="5" aria-valuemax="45" aria-valuenow="15" aria-label="Long Break Duration"></div>
+                    </div>
+                </div>
+                <div class="ticks">
+                    <div class="tick left">
+                        <span class="tick-label">5 min</span>
+                    </div>
+                    <div class="tick right">
+                        <span class="tick-label">45 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Interval -->
+            <div class="setting-group">
+                <div class="heading">
+                    <div class="title">Interval</div>
+                    <div class="slider-value" id="sv-work"></div>
+                </div>
+                <div class="slider custom-slider" data-key="workMin" data-min="1" data-max="15" data-step="1" data-unit="x">
+                    <input type="range" id="interval" min="1" max="15" step="1" value="4" class="sr-range"/>
+                    <div class="slider-track">
+                      <div class="slider-fill"></div>
+                      <div class="slider-handle" role="slider" aria-valuemin="1" aria-valuemax="15" aria-valuenow="4" aria-label="Interval"></div>
+                    </div>
+                </div>
+                <div class="ticks">
+                    <div class="tick left">
+                        <span class="tick-label">1 x</span>
+                    </div>
+                    <div class="tick right">
+                        <span class="tick-label">15 x</span>
+                    </div>
+                </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- c) Button Start -->
+        <div class="bottom-actions">
+          <div class="btn-frame">
+            <button class="btn primary" id="action-apply-setting" href="select.html">Apply Settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="renderer/shared.js"></script>
+  <script src="renderer/timer-setting.js"></script>
+
+</body>
+</html>

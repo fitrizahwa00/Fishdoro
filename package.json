@@ -1,0 +1,42 @@
+{
+  "name": "fishdoro",
+  "productName": "Fishdoro",
+  "version": "0.1.0",
+  "description": "Fishdoro — cozy fishing-themed Pomodoro timer",
+  "main": "main.js",
+  "scripts": {
+    "dev": "electronmon .",
+    "start": "electron . --enable-logging",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.fishdoro.app",
+    "directories": {
+      "buildResources": "build"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/.cache"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icons/icon.icns",
+      "target": ["dmg", "zip"]
+    },
+    "win": {
+      "icon": "build/icons/icon.ico",
+      "target": "nsis"
+    },
+    "linux": {
+      "category": "Utility",
+      "icon": "build/icons",
+      "target": ["AppImage","deb"]
+    }
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electronmon": "^2.0.3",
+    "electron-builder": "^26.0.12"
+  }
+}

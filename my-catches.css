@@ -1,0 +1,724 @@
+/* =========================
+   Fishdoro — Home Page
+   Ukuran window: 360 × 512
+   ========================= */
+:root {
+  --bg: #ffffff;      /* cozy night */
+  --bg-hover: #CED0D9;
+  --border: #000000;
+  --card: #FFFFFF;    /* panel */
+  --text: #000000;    /* near-white */
+
+  --font: "8-bit Operator+";
+
+  --btn-bg-primary: #FFFFFF;
+  --btn-bg-primary-hover: #CED0D9;
+  --btn-text-primary: #000000;
+
+  --btn-bg-secondary: #FFFFFF;
+  --btn-bg-secondary-hover: #CED0D9;
+  --btn-text-secondary: #000000;
+
+  --tab-bg: #FFFFFF;
+  --tab-bg-hover: #CED0D9;
+  --tab-bg-active:#CED0D9;
+}
+ 
+/* Reset & base */
+* {
+  box-sizing: border-box;
+}
+html, body, .root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  background: transparent; /* biar bayangan bisa kelihatan ke desktop */
+  position: relative;
+  font: var(--font);
+}
+
+.window-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 576px;
+  background: var(--bg);
+  font-family: "8-bit Operator+", Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  display: grid;
+  grid-template-rows: 48px 1fr; /* titlebar + content */
+  border: 3px solid var(--border);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 2px 0px #ffffff,   /* atas */
+    inset 0 -2px 0px #ffffff,  /* bawah */
+    inset 2px 0 0px #ffffff,   /* kiri */
+    inset -2px 0 0px #ffffff,  /* kanan */
+    4px 4px 0 0 rgba(0,0,0,1);
+  overflow: hidden;
+}
+
+/* ---------- Main Card ---------- */
+.main-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr; 
+  place-items: stretch;        /* center horizontal & vertical */
+  align-content: stretch;
+  gap: 16px;
+  padding: 16px;
+  margin: 8px 8px 8px 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  background: var(--card);
+  border: 3px solid var(--border);
+  border-radius: 2px;
+  min-height: 0;
+}
+
+/* Buttons */
+.top-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+#left-button {
+  justify-self: start;
+}
+ 
+#right-button {
+  justify-self: end;
+}
+
+.bottom-actions {
+  display: grid;
+  justify-items: center;
+}
+
+.btn-frame{
+  display: grid;
+  border: 3px solid var(--border);
+  padding: 2px;
+  border-radius: 4px;
+  box-shadow: 2px 2px var(--border);
+  width: fit-content;
+}
+
+.btn {
+  border-radius: 2px;
+  font: 700 16px var(--font);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  pointer-events: auto;
+  border: 3px solid var(--border);
+  width: fit-content;
+}
+
+.primary {
+  background: var(--btn-bg-primary);
+}
+
+.primary:hover {
+  background: var(--btn-bg-primary-hover);
+}
+
+/* Hanya tombol Back */
+#action-back, #action-reset-data{
+  /* lebih spesifik dari .primary, jadi override */
+  font-size: 14px;                /* ganti ukuran font */
+  padding: 4px 16px 6px 16px;     /* ganti padding */              /* kalau mau fixed height */
+  -webkit-app-region: no-drag;    /* biar bisa diklik di Electron */
+}
+
+/* ------- layout dasar komponen ------- */
+.select-menu{
+  /* biar klik bisa, jangan ikut drag */
+  -webkit-app-region: no-drag;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0;
+  min-height: 0;
+
+}
+
+/* ------- tabs ------- */
+.tabs{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.tab{
+  appearance: none;
+  background: var(--tab-bg);
+  border: 3px solid var(--border);
+  padding: 12px;
+  text-align: center;
+  font: 700 16px var(--font);
+  cursor: pointer;
+}
+.tab + .tab{ border-left: none; } /* sambung border antar tab */
+.tab:is(:hover,:focus-visible){ 
+  background: var(--tab-bg-hover); 
+}
+
+.tab.is-active{
+  border-bottom: none;
+  position: relative;
+  z-index: 1;
+  background: var(--tab-bg-active);
+}
+
+/* ------- panel bingkai ------- */
+.panel{
+  border: 3px solid var(--border);
+  border-top: none;
+  border-radius: 0px 0px 2px 2px;
+  background: var(--bg);
+  display: grid;
+  overflow: hidden;
+}
+
+.panel-view{
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 24px;                           
+  padding: 16px;
+  width: 100%;
+  overflow: auto;
+  scrollbar-gutter: stable;    
+}
+
+#catch-log {
+  gap: 16px;
+}
+
+.panel-view[hidden]{ 
+  display: none; 
+}
+
+.panel-view::-webkit-scrollbar{
+  width: 6px;           /* vertical */
+}
+
+.panel-view::-webkit-scrollbar-track{
+  background: var(--bg);      /* sesuaikan tema */
+  border: 3px solid var(--border);
+  border-top: none;
+  border-bottom: none;
+  border-right: none;
+}
+
+/* thumb (handle yang digeser) */
+.panel-view::-webkit-scrollbar-thumb{
+  background: #CED0D9;
+  border: 3px solid #000;   /* bikin kotak pixel look */
+  border-right: none;
+}
+
+/* hover/active state */
+.panel-view::-webkit-scrollbar-thumb:hover{
+  background: #bfc2cc;
+}
+.panel-view::-webkit-scrollbar-thumb:active{
+  background: #aeb2bd;
+}
+
+/* sudut pertemuan scroll (kiri-bawah/kanan-bawah) */
+.panel-view::-webkit-scrollbar-corner{
+  background: transparent;
+}
+
+/* aksesibilitas fokus */
+.tab:focus-visible,
+.bait-box:focus-visible{
+  /*outline: 2px solid #DA6600;*/
+  outline-offset: 2px;
+}
+
+.zones {
+  display: grid;
+  grid-template-columns: auto 1fr auto; /* panah | label | panah */
+  align-items: center;
+  gap: 8px;   
+}
+
+.zone-arrow{
+  all: unset;
+  display: grid;
+  place-items: center;
+  width: 32px; height: 32px;
+  background: var(--btn-bg-primary);
+  border-radius: 2px;
+  cursor: pointer;
+  border: 3px solid var(--border);
+}
+.zone-arrow:hover{ background: var(--tab-bg-hover, #CED0D9); }
+.zone-label{
+  text-align: center;
+  font: 700 16px var(--font, system-ui);
+}
+
+.collection{
+  display: grid;
+  border: 3px solid var(--border);
+  padding: 12px;
+  gap: 16px
+}
+
+.title-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  font: 700 14px var(--font);
+}
+
+.heading {
+  text-align: left;
+}
+
+.total {
+  text-align: right;
+  font-size: 16px;
+}
+
+#normal-row{
+  grid-template-columns: 2fr 1fr;
+}
+
+#milestone-row{
+  grid-template-rows: auto auto;
+  margin-top: 16px;
+  gap: 4px;
+}
+
+.desc{
+  font: 700 16px var(--font);
+  text-align: right;
+}
+
+.fish{
+  gap: 4px;
+  display: grid;
+}
+
+/* 1 fish-row = 4 kolom, gap 8px */
+.fish-row{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+/* tiap kotak */
+.fish-card{
+  height: 64px;
+  width: 64px;
+  border: 3px solid var(--border, #000);
+  background: var(--bg-hover);
+  border-radius: 2px;
+  /* placeholder isi tengah */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.fish-card .fish-count {
+  position: absolute;
+  bottom: 0px;
+  right: 2px;
+  padding: 2px 2px;
+  min-width: 14px;
+  text-align: center;
+  font: 700 12px var(--font, system-ui);
+  color: var(--text);
+  border-radius: 2px;
+  pointer-events: none; /* biar klik tetap ke kartu */
+}
+
+.fish-card svg {
+  display: block;
+}
+
+.fish-card.is-owned  { 
+  background: var(--bg); 
+  color: var(--text); 
+  font: 700 12px var(--font);
+  word-break:break-all;
+}
+
+.fish-card.is-locked { 
+  background: var(--bg-hover); 
+  color: var(--text); 
+  font: 700 14px var(--font);
+}
+
+/* --- Hover state (kamu bebas atur font/background/border di sini) --- */
+.fish-card:hover{
+  /* default hover (kalau mau kasih untuk semua) */
+  transform: translateY(-1px);
+  box-shadow: 2px 2px 0 0 var(--border);
+}
+
+.fish-card.is-owned:hover{
+  background: var(--bg);        /* bg saat hover */
+  border-color: var(--border);      /* border saat hover */
+  color: #091a57;             /* font color saat hover */
+  transform: translateY(-2px);
+}
+
+.fish-card.is-locked:hover{
+  background: #E7E7E7;        /* hover locked */
+  border-color: #777;
+  /*color: #666;*/
+}
+
+/* Fokus via keyboard (aksesibilitas) */
+.fish-card:focus-visible{
+  outline: 3px solid #DA6600;
+  outline-offset: 2px;
+}
+
+/* gelembung */
+.fish-card[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);   /* muncul di atas kartu */
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+
+  /* gaya bebas kamu: */
+  background: var(--bg);
+  font: 700 14px var(--font);
+  border: 3px solid var(--border);
+  border-radius: 2px;
+  padding: 4px 12px 6px 12px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* segitiga (arrow) */
+.fish-card[data-tooltip]:hover::before {
+  content: "";
+  position: absolute;
+  bottom: 108%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  /* segitiga sederhana */
+  width: 0px; height: 0px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--border); /* garis luar */
+
+  /* buat “isi” arrow di atas garis luar */
+  box-shadow: 0 -3px 0 0 #111 inset; /* match bg tooltip */
+  z-index: 19;
+  pointer-events: none;
+}
+
+/* biar tooltip boleh keluar saat aktif */
+.panel.tooltip-open,
+.panel-view.tooltip-open {
+  overflow: visible;
+}
+
+/* default: 1 baris untuk semua kartu */
+.fish-card[data-tooltip]:hover::after,
+.fish-card[data-tooltip]:focus-visible::after {
+  white-space: nowrap;
+}
+
+
+/* khusus kartu milestone yang belum kebuka */
+.fish[data-kind="milestone"] .fish-card.is-locked:hover,
+.fish[data-kind="milestone"] .fish-card.is-locked:focus-visible{
+  cursor: default;
+}
+
+/* ==== Sprite di dalam fish-card ==== */
+.fish-card .sprite{
+  display: grid;
+  width: 56px;
+  height: 56px;
+  margin: 0;             /* nggak perlu auto kalau sudah pakai flex */
+  pointer-events: none;
+}
+
+.summary-panel {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+
+.title {
+  text-align: center;
+  font: 700 16px var(--font);
+}
+
+.summary-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 4px;
+  width: 100%;
+}
+
+.summary-item{
+  width: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border: 3px solid var(--border);
+  background: var(--bg);
+  border-radius: 2px;
+  gap: 8px;
+  padding: 8px;
+}
+
+.summary-info {
+  text-align: left;
+  font: 700 12px var(--font);
+  overflow-wrap: anywhere;
+}
+
+.summary-value{
+  font: 700 20px var(--font);
+  text-align: center;
+}
+
+.history-panel {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+
+.history-list{
+  display: grid;
+  gap: 8px;            /* jarak antar item */
+}
+
+.history-box{
+  display: grid;
+  grid-template-columns: auto 1fr; /* gambar | detail melar */
+  gap: 8px;
+  padding: 8px;
+  font: 700 14px var(--font);
+  border: 3px solid var(--border); /* border hanya di item */
+  background: var(--bg);
+  border-radius: 2px;
+}
+
+.history-info {
+  display: grid;
+  gap: 8px;
+}
+
+.badge-new {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #000;
+  color: #fff;
+  font: 700 14px var(--font);
+  padding: 2px 6px 3px 6px;
+  border: 3px solid var(--border);
+  border-radius: 2px;
+  text-transform: uppercase;
+  /* animasi kecil */
+  transform: translateY(-2px);
+  opacity: 0.95;
+  transition: transform 300ms cubic-bezier(.16,1,.3,1), opacity 300ms cubic-bezier(.16,1,.3,1);
+}
+
+.fish-image {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  text-align: center;
+  align-items: center;
+  border: 3px solid var(--border);
+}
+
+.fish-detail {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  font-size: 16px;
+  align-items: center;
+  gap: 8px;
+}
+
+.fish-name {
+  text-align: left;
+  font-size: 14px;
+}
+
+.finish-minute {
+  border: 3px solid var(--border);
+  text-align: center;
+  width: 52px;
+  height: 28px;
+}
+
+.history-empty {
+  display: grid;
+  width: 100%;
+}
+
+.history-empty-box {
+  border: 3px solid var(--border);
+  background: var(--bg);
+  border-radius: 2px;
+  padding: 16px;
+  text-align: center;
+}
+
+.history-empty-title {
+  font: 700 14px var(--font);
+  padding-bottom: 8px;
+}
+
+.history-empty-desc {
+  font: 700 12px var(--font);
+}
+
+.empty-tank {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  font: 700 16px var(--font);
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  padding-top: 94px;
+}
+
+/* optional */
+.zone-empty {
+  display: grid;
+  border: 3px solid var(--border);
+  border-radius: 2px;
+  gap: 8px;
+  padding: 16px 16px;
+  text-align: center;
+}
+.zone-empty-title { 
+  font: 700 16px var(--font); 
+  align-self: self-end;
+}
+.zone-empty-desc  { 
+  font: 700 12px var(--font); 
+  align-self: self-start;
+}
+
+.zone-arrow[aria-disabled="true"],
+.zone-arrow:disabled {
+  opacity: .5;
+  pointer-events: none;
+}
+
+/* ===== Shared hover like fish-card (untuk fish-card & history-box) ===== */
+/* === Solid hover untuk history-box (tanpa blur) === */
+.history-box {
+  position: relative; /* supaya top bekerja */
+  will-change: top, box-shadow;
+  transition: top 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+.history-box:hover {
+  top: -2px;                   
+  box-shadow: 2px 2px 0 0 var(--border);
+}
+
+/* Fokus keyboard tetap jelas */
+.history-box:focus-visible {
+  outline: 3px solid #DA6600;
+  outline-offset: 2px;
+}
+
+/*PAGINATION*/
+
+/* ===== History Pager ===== */
+.history-pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  font: 700 16px var(--font);
+}
+
+/* Tombol numerik & ellipsis: basis gaya yang sama */
+.pager-btn{
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--border);
+  border-radius: 2px;
+  background: var(--bg);              /* putih */
+  color: var(--text, #000);           /* hitam */
+  font: 700 14px var(--font);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Hover (semua tombol, kecuali disabled) */
+.pager-btn:hover:not([disabled]),
+.pager-ellipsis-btn:hover:not([disabled]) {
+  background: var(--bg-hover);        /* abu hover */
+  color: var(--text, #000);           /* tetap hitam */
+}
+
+/* Press effect */
+.pager-btn:active:not([disabled]),
+.pager-ellipsis-btn:active:not([disabled]) {
+  transform: translateY(1px);
+}
+
+/* Disabled */
+.pager-btn[disabled],
+.pager-ellipsis-btn[disabled] {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* Selected/aktif (angka halaman saat ini) */
+.pager-btn.is-active,
+.pager-btn[aria-current="page"] {
+  background: #000;   /* hitam */
+  color: #fff;        /* teks putih */
+}
+
+/* Selected + hover → kembali ke hover style umum */
+.pager-btn.is-active:hover,
+.pager-btn[aria-current="page"]:hover {
+  background: var(--bg-hover);
+  color: var(--text, #000);
+}
+
+/* Fokus keyboard */
+.pager-btn:focus-visible,
+.pager-ellipsis-btn:focus-visible {
+  outline: 3px solid #DA6600;
+  outline-offset: 2px;
+}
+
+/* Khusus tombol “…”: border 80% opacity */
+/* Tulis DI BAWAH blok .pager-btn, .pager-ellipsis-btn */
+.pager-ellipsis-btn {
+  border: 3px solid rgba(0,0,0,1);
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  background: var(--bg);              /* putih */
+  color: var(--text, #000);           /* hitam */
+  font: 700 14px var(--font);
+  cursor: pointer;
+  user-select: none;
+}

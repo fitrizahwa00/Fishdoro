@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy"
+  content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' data:;
+    font-src 'self' data:;
+    connect-src 'self';
+  ">
+
+  <title>Fishdoro — Select</title>
+  <link rel="stylesheet" href="my-catches.css" />
+  <link rel="stylesheet" href="title-bar.css" />
+  <link rel="stylesheet" href="root.css" />
+</head>
+<body>
+  <div class="root">
+    <div class="window-frame">
+      <!-- 1) Title bar -->
+      <div class="titlebar" style="-webkit-app-region: drag;">
+        <div class="app-title">Fishdoro</div>
+
+        <div class="decor-svg" aria-hidden="true">
+          <svg viewBox="0 0 100 32" preserveAspectRatio="none">
+            <g>
+              <line x1="0" y1="4"  x2="100" y2="4"  />
+              <line x1="0" y1="12" x2="100" y2="12" />
+              <line x1="0" y1="20" x2="100" y2="20" />
+              <line x1="0" y1="28" x2="100" y2="28" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="win-controls" style="-webkit-app-region: no-drag;">
+          <button class="win-btn" id="btn-min" aria-label="Minimize" title="Minimize">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path d="M5 12.5h14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/>
+            </svg>
+          </button>
+          <button class="win-btn close" id="btn-close" aria-label="Close" title="Close">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2) Main card (centered V+H) -->
+      <div class="main-card">
+        <!-- a) Button Back -->
+        <div class="top-actions">
+          <div class="btn-frame" id="left-button">
+            <button class="btn primary" id="action-back" href="home.html">Back</button>
+          </div>
+          <div class="btn-frame" id="right-button">
+            <button class="btn primary" id="action-reset-data">Reset</button>
+          </div>
+        </div>
+
+        <!-- b) Select Menu -->
+        <div class="select-menu" role="region" aria-label="Menu selection">
+          <!-- Tab bar -->
+          <div class="tabs" role="tablist">
+            <!-- ⬇️ Urutan baru: Report (kiri), Catch Log (tengah/aktif), Fish Tank (kanan) -->
+            <button class="tab is-active" role="tab" aria-selected="false" data-tab="report">Catch<br>Report</button>
+            <button class="tab" role="tab" aria-selected="true" data-tab="catch">Catch<br>Log</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="aquarium">Fish<br>Tank</button>
+          </div>
+
+          <!-- Panel berbingkai -->
+          <div class="panel">
+            <!-- === Catch Log === -->
+            <div class="panel-view" role="tabpanel" data-panel="catch" id="catch-log">
+              <div class="zones" aria-label="Zones">
+                <button class="zone-arrow left"  aria-label="Previous zone">◀</button>
+                <div class="zone-label" aria-live="polite">Pond</div>
+                <button class="zone-arrow right" aria-label="Next zone">▶</button>
+              </div>
+
+              <!-- Short Focus -->
+              <div class="collection" id="collection-short">
+                <!-- Normal Fish -->
+                <div class="title-row" id="normal-row-short">
+                  <div class="heading">Small Fish<br>(5 – 25 min)</div>
+                  <div class="total" id="total-short">0/20</div>
+                </div>
+                <div class="fish" data-kind="normal">
+                  <div class="fish-row">
+                    <div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div>
+                  </div>
+                  <div class="fish-row">
+                    <div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div>
+                  </div>
+                  <div class="fish-row">
+                    <div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div>
+                  </div>
+                </div>
+
+                <!-- Milestone Fish -->
+                <div class="title-row" id="milestone-row-short">
+                  <div class="heading" id="heading-milestone-short">Milestone Fish</div>
+                  <div class="desc" id="desc-short">Collect more fish to get special fish</div>
+                </div>
+                <div class="fish" data-kind="milestone">
+                  <div class="fish-row">
+                    <div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div>
+                  </div>
+                  <div class="fish-row">
+                    <div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Medium Focus -->
+              <div class="collection" id="collection-medium">
+                <div class="title-row" id="normal-row-medium">
+                  <div class="heading">Medium Fish<br>(26 – 45 min)</div>
+                  <div class="total" id="total-medium">0/20</div>
+                </div>
+                <div class="fish" data-kind="normal">
+                  <div class="fish-row">
+                    <div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div>
+                  </div>
+                  <div class="fish-row">
+                    <div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div>
+                  </div>
+                  <div class="fish-row">
+                    <div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div>
+                  </div>
+                </div>
+
+                <div class="title-row" id="milestone-row">
+                  <div class="heading" id="heading-milestone-medium">Milestone Fish</div>
+                  <div class="desc" id="desc-medium">Collect more fish to get special fish</div>
+                </div>
+                <div class="fish" data-kind="milestone">
+                  <div class="fish-row">
+                    <div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div>
+                  </div>
+                  <div class="fish-row">
+                    <div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Long Focus -->
+              <div class="collection" id="collection-long">
+                <div class="title-row" id="normal-row-long">
+                  <div class="heading">Large Fish<br>(46 – 60 min)</div>
+                  <div class="total" id="total-long">0/20</div>
+                </div>
+                <div class="fish" data-kind="normal">
+                  <div class="fish-row">
+                    <div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div>
+                  </div>
+                  <div class="fish-row">
+                    <div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div>
+                  </div>
+                  <div class="fish-row">
+                    <div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div>
+                  </div>
+                </div>
+
+                <div class="title-row" id="milestone-row-long">
+                  <div class="heading" id="heading-milestone-long">Milestone Fish</div>
+                  <div class="desc" id="desc-long">Collect more fish to get special fish</div>
+                </div>
+                <div class="fish" data-kind="milestone">
+                  <div class="fish-row">
+                    <div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div>
+                  </div>
+                  <div class="fish-row">
+                    <div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div><div class="fish-card"></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- === Catch Report === -->
+            <div class="panel-view" role="tabpanel" data-panel="report" hidden>
+              <div class="summary-panel">
+                <div class="title">Summary</div>
+                <div class="summary-box">
+                  <div class="summary-item">
+                    <div class="summary-value" id="sum-today-value">0.0 H</div>
+                    <div class="summary-info">Today Fishing</div>
+                  </div>
+                  <div class="summary-item">
+                    <div class="summary-value" id="sum-all-value">0 H</div>
+                    <div class="summary-info">All-Time Fishing</div>
+                  </div>
+                  <div class="summary-item">
+                    <div class="summary-value" id="sum-fish-value">x0</div>
+                    <div class="summary-info">Fish Caught</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="history-panel">
+                <div class="title">History</div>
+                <div class="history-list">
+                  <div class="history-box">
+                    <div class="history-info">
+                      <div class="badge-new">NEW!</div>
+                    </div>
+                    <div class="history-info">
+                      <div class="fish-image">Fish photo</div>
+                    </div>
+                    <div class="history-info">
+                      <div class="fish-detail">
+                        <div class="finish-minute">25m</div>
+                        <div class="fish-name">Starbro</div>
+                      </div>
+                      <div class="time-complete">Oct 7, 2025</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> <!-- ⬅️ TUTUP panel-view REPORT -->
+
+            <!-- === Fish Tank === -->
+            <div class="panel-view" role="tabpanel" data-panel="aquarium" hidden id="fish-tank">
+              <div class="empty-tank">Your personal fish tank is coming soon!</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <script src="renderer/shared.js"></script>
+  <script src="renderer/my-catches.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self';
+            script-src 'self';
+            style-src 'self' 'unsafe-inline';
+            img-src 'self' data:;
+            font-src 'self' data:;
+            connect-src 'self';
+            media-src 'self' blob: data: file:;">
+
+  <title>Fishdoro — Settings</title>
+  <link rel="stylesheet" href="settings.css" />
+  <link rel="stylesheet" href="title-bar.css" />
+</head>
+<body>
+  <div class="root">
+    <div class="window-frame">
+      <!-- Title bar -->
+      <div class="titlebar" style="-webkit-app-region: drag;">
+        <div class="app-title">Fishdoro</div>
+        <div class="decor-svg" aria-hidden="true">
+          <svg viewBox="0 0 100 32" preserveAspectRatio="none">
+            <g>
+              <line x1="0" y1="4"  x2="100" y2="4"  />
+              <line x1="0" y1="12" x2="100" y2="12" />
+              <line x1="0" y1="20" x2="100" y2="20" />
+              <line x1="0" y1="28" x2="100" y2="28" />
+            </g>
+          </svg>
+        </div>
+        <div class="win-controls" style="-webkit-app-region: no-drag;">
+          <button class="win-btn" id="btn-min" aria-label="Minimize" title="Minimize">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 12.5h14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/></svg>
+          </button>
+          <button class="win-btn close" id="btn-close" aria-label="Close" title="Close">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main -->
+      <div class="main-card">
+        <!-- Back -->
+        <div class="top-actions">
+          <div class="btn-frame" id="left-button">
+            <button class="btn primary" id="action-back" href="home.html">Back</button>
+          </div>
+        </div>
+
+        <!-- Settings Tabs -->
+        <div class="select-tab" role="region" aria-label="Settings">
+          <!-- Tabs -->
+          <div class="tabs" role="tablist">
+            <button class="tab is-active" data-panel="general" role="tab" aria-selected="true">General</button>
+            <button class="tab" data-panel="sound" role="tab" aria-selected="false">Sound</button>
+            <button class="tab" data-panel="theme" role="tab" aria-selected="false">Theme</button>
+          </div>
+
+          <!-- Panel -->
+          <div class="panel">
+            <!-- ===== GENERAL ===== -->
+            <section class="panel-view" data-panel="general" role="tabpanel">
+              <div class="setting-row">
+                <div class="label">
+                  <div class="title">Notifications</div>
+                  <div class="desc">Enable desktop notifications</div>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" id="set-notif">
+                  <span class="toggle-ui" aria-hidden="true"></span>
+                </label>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="setting-row">
+                <div class="label">
+                  <div class="title">Enable reminder</div>
+                  <div class="desc">Remind before timer ends</div>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" id="set-reminder">
+                  <span class="toggle-ui" aria-hidden="true"></span>
+                </label>
+              </div>
+
+              <div class="reminder-row" id="reminder-slider-row">
+                <div class="label">
+                  <div class="title">Reminder time</div>
+                </div>
+                <div class="slider custom-slider" data-key="reminderMinutes" data-min="1" data-max="15" data-step="1" data-unit="min">
+                  <div class="label">
+                    <div class="desc"><span id="reminder-time-num">5</span> minutes <br> before end</div>
+                  </div>
+                  <input type="range" id="reminder-time" min="1" max="15" step="1" value="5" class="sr-range" />
+                  <div class="slider-track">
+                    <div class="slider-fill"></div>
+                    <div class="slider-handle"
+                        role="slider"
+                        aria-valuemin="1" aria-valuemax="15" aria-valuenow="5"
+                        aria-label="Reminder Time"
+                        tabindex="0"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="setting-row">
+                <div class="label">
+                  <div class="title">Auto start pomodoro</div>
+                  <div class="desc">Automatically start work session</div>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" id="set-auto-pomo">
+                  <span class="toggle-ui" aria-hidden="true"></span>
+                </label>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="setting-row">
+                <div class="label">
+                  <div class="title">Auto start break</div>
+                  <div class="desc">Automatically start break after finishing</div>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" id="set-auto-break">
+                  <span class="toggle-ui" aria-hidden="true"></span>
+                </label>
+              </div>
+            </section>
+
+            <!-- ===== SOUND ===== -->
+            <section class="panel-view is-hidden" data-panel="sound" role="tabpanel" hidden>
+              <!-- Alarm -->
+              <div class="setting-group">
+                <div class="heading">
+                  <div class="title">Alarm sound</div>
+                  <div class="select-wrap">
+                    <!-- Alarm sound -->
+                    <select id="alarm-sound" class="select">
+                      <optgroup label="Bell">
+                        <option value="bell1">Bell 1</option>
+                        <option value="bell2">Bell 2</option>
+                        <option value="bell3">Bell 3</option>
+                      </optgroup>
+                      <optgroup label="Ringtone">
+                        <option value="ring1" selected>Ringtone 1</option>
+                        <option value="ring2">Ringtone 2</option>
+                        <option value="ring3">Ringtone 3</option>
+                      </optgroup>
+                      <optgroup label="Other">
+                        <option value="clock">Clock Alarm</option>
+                      </optgroup>
+                    </select>
+                    <span class="caret" aria-hidden="true">▼</span>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="row-title"><span id="alarm-volume-num">80</span></div>
+
+                  <!-- slider kustom -->
+                  <div class="slider custom-slider" data-key="alarmVolume" data-min="0" data-max="100" data-step="1" data-unit="%">
+                    <input type="range" id="alarm-volume" min="0" max="100" step="1" value="80" class="sr-range" />
+                    <div class="slider-track">
+                      <div class="slider-fill"></div>
+                      <div class="slider-handle"
+                          role="slider"
+                          aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"
+                          aria-label="Alarm Volume"
+                          tabindex="0"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- kontrol tambahan di bawah slider -->
+                <div class="row-sub">
+                  <label class="repeat-field">
+                    <span>Repeat</span>
+                    <input id="alarm-repeat" type="number" min="1" max="10" value="1" inputmode="numeric" />
+                    <span class="suffix">x</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <!-- Ticking -->
+              <div class="setting-group">
+                <div class="heading">
+                  <div class="title">Timer sound</div>
+                  <div class="select-wrap">
+                    <!-- Ticking sound -->
+                    <select id="timer-sound" class="select">
+                      <option value="off">Off</option>
+                      <option value="tick1">Ticking 1</option>
+                      <option value="tick2">Ticking 2</option>
+                      <option value="white">White Noise</option>
+                      <option value="brown">Brown Noise</option>
+                      <option value="nature">Nature</option>
+                      <option value="rain">Rain</option>
+                      <option value="cafe">Cafe Noise</option>
+                    </select>
+                    <span class="caret" aria-hidden="true">▼</span>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="row-title"><span id="tick-volume-num">40</span></div>
+                  <!-- slider kustom -->
+                  <div class="slider custom-slider" data-key="tickVolume" data-min="0" data-max="100" data-step="1" data-unit="%">
+                    <input type="range" id="tick-volume" min="0" max="100" step="1" value="40" class="sr-range" />
+                    <div class="slider-track">
+                      <div class="slider-fill"></div>
+                      <div class="slider-handle"
+                          role="slider"
+                          aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"
+                          aria-label="Tick Volume"
+                          tabindex="0"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+
+            <!-- ===== THEME ===== -->
+            <section class="panel-view is-hidden" data-panel="theme" role="tabpanel" hidden>
+              <div class="empty">
+                <div class="empty-title">Theme customization is on the way,</div>
+                <div class="empty-desc">stay tuned!</div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Apply -->
+        <div class="bottom-actions">
+          <div class="btn-frame">
+            <button class="btn primary" id="action-apply-setting" href="select.html">Apply Settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer/shared.js"></script>
+  <script src="renderer/settings.js"></script>
+</body>
+</html>

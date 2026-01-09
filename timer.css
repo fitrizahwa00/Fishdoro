@@ -1,0 +1,273 @@
+/* =========================
+   Fishdoro — Home Page
+   Ukuran window: 360 × 512
+   ========================= */
+:root {
+  --bg: #E3DBD0;      /* cozy night */
+  --bg-shadow: #9BABB2;
+  --border: #000000;
+  --card: #FFFFFF;    /* panel */
+  --text: #000000;    /* near-white */
+
+  --font: "8-bit Operator+";
+
+  --btn-bg-primary: #c7dcd0;
+  --btn-bg-primary-frame: #ffffff;
+  --btn-bg-primary-highlight: #ffffff;
+  --btn-bg-primary-shadow: #9BABB2;
+  --btn-text-primary: #2e222f;
+
+  --btn-bg-primary-hover: #9BABB2;
+  --btn-bg-primary-frame-hover: #C7DCD0;
+  --btn-bg-primary-highlight-hover: #C7DCD0;
+  --btn-bg-primary-shadow-hover: #7F708A;
+  --btn-text-primary-hover: #2e222f;
+
+  --btn-bg-secondary: #c7dcd0;
+  --btn-bg-secondary-frame: #ffffff;
+  --btn-bg-secondary-highlight: #ffffff;
+  --btn-bg-secondary-shadow: #9BABB2;
+  --btn-text-secondary: #2e222f;
+
+  --btn-bg-secondary-hover: #9BABB2;
+  --btn-bg-secondary-frame-hover: #C7DCD0;
+  --btn-bg-secondary-highlight-hover: #C7DCD0;
+  --btn-bg-secondary-shadow-hover: #7F708A;
+  --btn-text-secondary-hover: #2e222f;
+}
+
+/* Reset & base */
+* {
+  box-sizing: border-box;
+}
+html, body, .root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  background: transparent; /* biar bayangan bisa kelihatan ke desktop */
+  position: relative;
+  font: var(--font);
+}
+
+.window-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 576px;
+  background: var(--bg);
+  font-family: "8-bit Operator+", Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  display: grid;
+  grid-template-rows: 48px 1fr; /* titlebar + content */
+  border: 3px solid var(--border);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 2px 0px #ffffff,   /* atas */
+    inset 0 -2px 0px #ffffff,  /* bawah */
+    inset 2px 0 0px #ffffff,   /* kiri */
+    inset -2px 0 0px #ffffff,  /* kanan */
+    4px 4px 0 0 rgba(0,0,0,1);
+  overflow: hidden;
+}
+
+/* ---------- Main Card ---------- */
+.main-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto auto; 
+  place-items: stretch;        /* center horizontal & vertical */
+  align-content: stretch;
+  gap: 16px;
+  padding: 16px;
+  margin: 8px 8px 8px 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  background: var(--card);
+  border: 3px solid var(--border);
+  border-radius: 2px;
+  min-height: 0;
+  box-shadow: 
+    2px 2px var(--bg-shadow),
+    -2px -2px var(--bg-shadow);
+}
+
+/* Buttons */
+.actions {
+  grid-row: 5;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+}
+
+.actions-back {
+  display: grid;
+  margin-right: auto;
+  grid-row: 1;
+  padding: 2px;
+  border-radius: 4px;
+  border: 3px solid var(--border);
+  box-shadow: 2px 2px var(--border);
+}
+
+.actions-back:hover {
+  translate: 0px -2px;
+  box-shadow: 2px 4px var(--border);
+  background: var(--btn-bg-primary-frame-hover);
+}
+
+.btn {
+  border: 3px solid var(--border);
+  border-radius: 2px;
+  cursor: pointer;
+  padding: 6px 20px 8px 20px;
+}
+
+.btn-frame {
+  border: 3px solid var(--border);
+  padding: 2px;
+  border-radius: 4px;
+  box-shadow: 2px 2px var(--border);
+}
+
+.primary {
+  font: 700 16px var(--font);
+  background: var(--btn-bg-primary);
+  color: var(--btn-text-primary);
+  /*box-shadow: 0 3px 0 #6e3000;*/
+}
+
+.btn-frame:hover{
+  translate: 0px -2px;
+  box-shadow: 2px 4px var(--border);
+  background: var(--btn-bg-primary-frame-hover);
+}
+
+.btn-frame:hover .primary{
+  background-color: var(--btn-bg-primary-hover);
+  color: var(--btn-text-primary-hover);
+  font: 700 16px var(--font);
+  box-shadow: 
+    inset 2px 2px var(--btn-bg-primary-highlight-hover),
+    inset -2px -2px var(--btn-bg-primary-shadow-hover);
+}
+
+/* Hanya tombol Back */
+#action-back-timer{
+  /* lebih spesifik dari .primary, jadi override */
+  font-size: 14px;                /* ganti ukuran font */
+  padding: 4px 16px 6px 16px;     /* ganti padding */              /* kalau mau fixed height */
+  width: fit-content;             /* lebar sesuai teks */
+  justify-self: start;            /* kalau parent grid: ratakan kiri */
+  -webkit-app-region: no-drag;    /* biar bisa diklik di Electron */
+}
+
+.secondary {
+  font: 700 16px var(--font);
+  background: var(--btn-bg-primary);
+  color: var(--btn-text-primary);
+  /*box-shadow: 0 3px 0 #6e3000;*/
+}
+
+.btn-frame:hover .secondary{
+  background-color: var(--btn-bg-primary-hover);
+  color: var(--btn-text-primary-hover);
+  font: 700 16px var(--font);
+  box-shadow: 
+    inset 2px 2px var(--btn-bg-primary-highlight-hover),
+    inset -2px -2px var(--btn-bg-primary-shadow-hover);
+}
+
+.timer-animation{
+  grid-row: 2;
+  align-self: stretch;
+  justify-self: stretch;
+  min-height: 0;
+  border: 3px solid var(--border);   /* border 3px hitam */
+  background: var(--bg);         /* background putih */
+  border-radius: 2px;       /* opsional: biar konsisten dengan style-mu */
+  width: 100%;              /* contoh: penuh lebar container */
+  -webkit-app-region: no-drag;
+  border-radius: 2px;
+}
+
+.progress {
+  grid-row: 3;
+  height: 32px;                 /* sesuai foto */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-app-region: no-drag;
+  margin: 0;
+  border: 3px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 2px;
+  background-color: #ffffff;
+  box-shadow:
+    inset 0px -2px #9BABB2, 
+    2px 2px #AB947A;
+}
+
+/* BAR OUTER (border tebal) */
+.progress-bar {
+  position: relative;
+  width: 100%;
+  height: 22px;                 /* sesuai foto */
+  background: #C7DCD0;          /* track abu muda */
+  border-radius: 2px;
+  overflow: hidden;             /* biar fill & label rapi */
+  -webkit-app-region: no-drag;
+
+  --progress: 0;                /* 0–100 */
+}
+
+/* FILL di dalam bar */
+.progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--progress) * 1%);
+  background: #9BABB2;          /* fill abu sedikit lebih gelap */
+}
+
+/* TEKS di tengah */
+.progress-label{
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  line-height: 1;
+
+  font: 700 16px var(--font);
+  color: #000;
+  pointer-events: none;
+
+  z-index: 2; /* di atas fill */
+
+  transform: translateY(-1px);
+}
+
+
+/* kalau kamu masih punya CSS lama marker, pastikan ini hilang/di-hide */
+.progress-marker { display: none; }
+
+
+.timer{
+  grid-row: 4;
+  text-align: center;
+  font-weight: 700;
+  font-size: 48px;              /* atur sesuai selera */
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  margin: -8px 0px 0px 0px;
+}

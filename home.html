@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy"
+  content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' data:;
+    font-src 'self' data:;
+    connect-src 'self';
+  ">
+
+  <title>Fishdoro — Home</title>
+  <!--<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">-->
+  <link rel="stylesheet" href="title-bar.css" />
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  <div class="root">
+    <div class="window-frame">
+      <!-- 1) Title bar -->
+      <div class="titlebar" style="-webkit-app-region: drag;">
+        <div class="app-title">Fishdoro</div>
+
+        <div class="decor-svg" aria-hidden="true">
+          <svg viewBox="0 0 100 32" preserveAspectRatio="none">
+            <g>
+              <!-- 4 garis, posisikan di Y integer supaya snap -->
+              <line x1="0" y1="4"  x2="100" y2="4"  />
+              <line x1="0" y1="12" x2="100" y2="12" />
+              <line x1="0" y1="20" x2="100" y2="20" />
+              <line x1="0" y1="28" x2="100" y2="28" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="win-controls" style="-webkit-app-region: no-drag;">
+          <!-- Minimize -->
+          <button class="win-btn" id="btn-min" aria-label="Minimize" title="Minimize">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <!-- garis minus -->
+              <path d="M5 12.5h14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/>
+            </svg>
+          </button>
+          <!-- Close -->
+          <button class="win-btn close" id="btn-close" aria-label="Close" title="Close">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <!-- tanda X -->
+              <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/>
+            </svg>
+          </button>
+          
+        </div>
+      </div>
+      
+      <!-- 2) Main card (centered V+H) -->
+      <div class="main-card">
+        <!-- Background Animation -->
+        <div class="anim-layer bg" aria-hidden="true">
+          <img alt=""/>
+        </div>
+
+        <!-- Charactter Animation -->
+        <div class="anim-layer char" aria-hidden="true">
+          <img alt=""/>
+        </div>
+
+        <div class="main-card-content">
+          <!-- a) Logo -->
+          <div class="logo" aria-label="Fishdoro logo">
+            <img
+              src="assets/Logo/Fishdoro-Logo-@1x.png"
+              srcset="
+                assets/Logo/Fishdoro-Logo-@1x.png    1x,
+                assets/Logo/Fishdoro-Logo-@1.5x.png  1.5x,
+                assets/Logo/Fishdoro-Logo-@2x.png    2x
+              "
+              alt="Fishdoro logo"
+            />
+          </div>
+
+
+          <!-- b) Tagline -->
+          <div class="tagline">
+            <span class="top">Pomodoro, but fishing!</span>
+            <span class="bottom">Pomodoro, but fishing!</span>
+          </div>
+
+          <!-- c) 3 Buttons -->
+          <div class="actions">
+            <div class="btn-frame">
+              <button class="btn primary" id="action-start"  href="select.html">Start Fishing </button>
+            </div>
+            <div class="btn-frame">
+              <button class="btn primary" id="action-catches" href="my-catches.html">My catches</button>
+            </div>
+            <div class="btn-frame">
+              <button class="btn primary" id="action-settings">Settings</button>
+            </div>
+          </div>
+
+          <!-- d) Credit -->
+          <div class="credit">
+            <span class="top">© 2025 Fishdoro</span>
+            <span class="bottom">© 2025 Fishdoro</span>
+          </div>
+        </div>
+    
+      </div>
+    </div>
+  </div>
+  <script src="renderer/shared.js"></script>
+  <script src="renderer/home.js"></script>
+
+</body>
+</html>

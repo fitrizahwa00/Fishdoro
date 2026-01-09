@@ -1,0 +1,144 @@
+/* =========================
+   Fishdoro — Home Page
+   Ukuran window: 360 × 512
+   ========================= */
+:root {
+  --bg: #c7dcd0;      /* cozy night */
+  --bg-hover: #CED0D9;
+  --border: #000000;
+  --card: #FFFFFF;    /* panel */
+  --text: #000000;    /* near-white */
+
+  --font: "8-bit Operator+";
+
+  --btn-bg-primary: #FFFFFF;
+  --btn-bg-primary-hover: #CED0D9;
+  --btn-text-primary: #000000;
+
+  --btn-bg-secondary: #FFFFFF;
+  --btn-bg-secondary-hover: #CED0D9;
+  --btn-text-secondary: #000000;
+
+  --tab-bg: #FFFFFF;
+  --tab-bg-hover: #CED0D9;
+  --tab-bg-active:#CED0D9;
+}
+/* Reset & base */
+* {
+  box-sizing: border-box;
+}
+html, body, .root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  background: transparent; /* biar bayangan bisa kelihatan ke desktop */
+  position: relative;
+  font: var(--font);
+}
+
+.window-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 576px;
+  background: var(--bg);
+  font-family: "8-bit Operator+", Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  display: grid;
+  grid-template-rows: 48px 1fr; /* titlebar + content */
+  border: 3px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 0 var(--border);
+  overflow: hidden;
+}
+
+/* ---------- Main Card ---------- */
+.main-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto; 
+  place-items: stretch;        /* center horizontal & vertical */
+  align-content: stretch;
+  gap: 16px;
+  padding: 16px;
+  margin: 8px 8px 8px 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  background: var(--card);
+  border: 3px solid var(--border);
+  border-radius: 2px;
+  min-height: 0;
+}
+
+/* Buttons */
+.actions {
+  grid-row: 4;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+}
+
+.btn {
+  border: 3px solid var(--border);
+  border-radius: 2px;
+  cursor: pointer;
+  padding: 6px 20px 8px 20px;
+  font: 700 16px var(--font);
+}
+
+.btn-frame {
+  border: 3px solid var(--border);
+  border-radius: 4px;
+  padding: 2px;
+  box-shadow: 2px 2px var(--border);
+}
+
+.primary {
+  background: var(--btn-bg-primary);
+  color: var(--btn-text-primary);
+}
+
+.primary:hover {
+  background: var(--btn-bg-primary-hover);
+}
+
+.secondary {
+
+  background: var(--btn-bg-primary);
+  color: var(--btn-text-primary);
+}
+
+.secondary:hover {
+  background: var(--btn-bg-primary-hover);
+}
+
+.title {
+  grid-row: 1;
+  font: 700 24px var(--font);
+  text-align: center;
+}
+
+.fish-image {
+  grid-row: 2;
+  align-self: stretch;
+  justify-self: stretch;
+  min-height: 0;
+  border: 3px solid var(--border);   /* border 3px hitam */
+  background: var(--bg);         /* background putih */
+  border-radius: 2px;       /* opsional: biar konsisten dengan style-mu */
+  width: 100%;              /* contoh: penuh lebar container */
+  -webkit-app-region: no-drag;
+  border-radius: 2px;
+}
+
+.reward-info {
+  grid-row: 3;
+  border: 3px solid var(--border);
+  border-radius: 2px;
+  background: var(--bg);
+  text-align: center;
+  font: 700 16px var(--font);
+  padding: 16px;
+}
