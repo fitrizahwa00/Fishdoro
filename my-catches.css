@@ -11,17 +11,21 @@
 
   --font: "8-bit Operator+";
 
-  --btn-bg-primary: #FFFFFF;
-  --btn-bg-primary-hover: #CED0D9;
-  --btn-text-primary: #000000;
+  --btn-bg-primary: #c7dcd0;
+  --btn-bg-primary-frame: #ffffff;
+  --btn-bg-primary-highlight: #ffffff;
+  --btn-bg-primary-shadow: #9BABB2;
+  --btn-text-primary: #2e222f;
 
-  --btn-bg-secondary: #FFFFFF;
-  --btn-bg-secondary-hover: #CED0D9;
-  --btn-text-secondary: #000000;
+  --btn-bg-primary-hover: #9BABB2;
+  --btn-bg-primary-frame-hover: #C7DCD0;
+  --btn-bg-primary-highlight-hover: #C7DCD0;
+  --btn-bg-primary-shadow-hover: #7F708A;
+  --btn-text-primary-hover: #2e222f;
 
-  --tab-bg: #FFFFFF;
-  --tab-bg-hover: #CED0D9;
-  --tab-bg-active:#CED0D9;
+  --tab-bg: #E3DBD0;
+  --tab-bg-hover: #D9B38A;
+  --tab-bg-default: #9BABB2;
 }
  
 /* Reset & base */
@@ -35,6 +39,9 @@ html, body, .root {
   background: transparent; /* biar bayangan bisa kelihatan ke desktop */
   position: relative;
   font: var(--font);
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
 }
 
 .window-frame {
@@ -74,6 +81,9 @@ html, body, .root {
   border: 3px solid var(--border);
   border-radius: 2px;
   min-height: 0;
+  box-shadow: 
+    2px 2px #ffffff,
+    -2px -2px #ffffff;
 }
 
 /* Buttons */
@@ -96,15 +106,6 @@ html, body, .root {
   justify-items: center;
 }
 
-.btn-frame{
-  display: grid;
-  border: 3px solid var(--border);
-  padding: 2px;
-  border-radius: 4px;
-  box-shadow: 2px 2px var(--border);
-  width: fit-content;
-}
-
 .btn {
   border-radius: 2px;
   font: 700 16px var(--font);
@@ -115,12 +116,37 @@ html, body, .root {
   width: fit-content;
 }
 
-.primary {
-  background: var(--btn-bg-primary);
+.btn-frame{
+  display: grid;
+  border: 3px solid var(--border);
+  padding: 2px;
+  border-radius: 4px;
+  box-shadow: 2px 2px var(--border);
+  width: fit-content;
+  background: var(--btn-bg-primary-frame);
 }
 
-.primary:hover {
-  background: var(--btn-bg-primary-hover);
+.primary {
+  background-color: var(--btn-bg-primary);
+  color: var(--btn-text-primary);
+  box-shadow: 
+    inset 2px 2px var(--btn-bg-primary-highlight),
+    inset -2px -2px var(--btn-bg-primary-shadow);
+}
+
+.btn-frame:hover{
+  translate: 0px -2px;
+  box-shadow: 2px 4px var(--border);
+  background: var(--btn-bg-primary-frame-hover);
+}
+
+.btn-frame:hover .primary{
+  background-color: var(--btn-bg-primary-hover);
+  color: var(--btn-text-primary-hover);
+  font: 700 16px var(--font);
+  box-shadow: 
+    inset 2px 2px var(--btn-bg-primary-highlight-hover),
+    inset -2px -2px var(--btn-bg-primary-shadow-hover);
 }
 
 /* Hanya tombol Back */
@@ -141,26 +167,35 @@ html, body, .root {
   grid-template-rows: auto 1fr;
   gap: 0;
   min-height: 0;
-
 }
 
 /* ------- tabs ------- */
 .tabs{
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0;
+  gap: 4px;
 }
+
 
 .tab{
   appearance: none;
-  background: var(--tab-bg);
+  background: var(--tab-bg-default);
   border: 3px solid var(--border);
   padding: 12px;
   text-align: center;
   font: 700 16px var(--font);
   cursor: pointer;
+  border-radius: 8px 8px 0px 0px;
+  z-index: 1;
+  box-shadow: 
+    2px 0px #000000,
+    inset 2px 2px #ffffff,
+    inset -2px 0px #ffffff;
+  transform: translateY(3px);
 }
-.tab + .tab{ border-left: none; } /* sambung border antar tab */
+
+/*.tab + .tab{ border-left: none; } /* sambung border antar tab */
+
 .tab:is(:hover,:focus-visible){ 
   background: var(--tab-bg-hover); 
 }
@@ -168,18 +203,29 @@ html, body, .root {
 .tab.is-active{
   border-bottom: none;
   position: relative;
-  z-index: 1;
-  background: var(--tab-bg-active);
+  z-index: 3;
+  background: var(--tab-bg);
 }
+
 
 /* ------- panel bingkai ------- */
 .panel{
   border: 3px solid var(--border);
-  border-top: none;
-  border-radius: 0px 0px 2px 2px;
-  background: var(--bg);
+  /*border-top: none;*/
+  border-radius: 0px 0px 4px 4px;
+  background: var(--tab-bg);
+  min-height: 0;
   display: grid;
-  overflow: hidden;
+  grid-template-rows: 1fr auto;
+  padding: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-shadow: 
+    2px 2px #000000,
+    inset 2px 0px #ffffff,
+    inset -2px -2px #ffffff;
+  z-index: 2;
 }
 
 .panel-view{
@@ -188,7 +234,8 @@ html, body, .root {
   gap: 24px;                           
   padding: 16px;
   width: 100%;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   scrollbar-gutter: stable;    
 }
 
@@ -200,6 +247,7 @@ html, body, .root {
   display: none; 
 }
 
+/* ===== Scrollbar ===== */
 .panel-view::-webkit-scrollbar{
   width: 6px;           /* vertical */
 }
@@ -214,17 +262,20 @@ html, body, .root {
 
 /* thumb (handle yang digeser) */
 .panel-view::-webkit-scrollbar-thumb{
-  background: #CED0D9;
-  border: 3px solid #000;   /* bikin kotak pixel look */
+  background: #625565;
+  box-shadow: 
+    inset 0px 4px #7F708A,
+    inset 0px -4px #7F708A;
+  border: 3px solid #000;
   border-right: none;
 }
 
 /* hover/active state */
 .panel-view::-webkit-scrollbar-thumb:hover{
-  background: #bfc2cc;
+  background: #7F708A;
 }
 .panel-view::-webkit-scrollbar-thumb:active{
-  background: #aeb2bd;
+  background: #7F708A;
 }
 
 /* sudut pertemuan scroll (kiri-bawah/kanan-bawah) */
@@ -235,7 +286,7 @@ html, body, .root {
 /* aksesibilitas fokus */
 .tab:focus-visible,
 .bait-box:focus-visible{
-  /*outline: 2px solid #DA6600;*/
+  /*outline: 3px solid #000;*/
   outline-offset: 2px;
 }
 
@@ -252,28 +303,45 @@ html, body, .root {
   place-items: center;
   width: 32px; height: 32px;
   background: var(--btn-bg-primary);
-  border-radius: 2px;
+  border-radius: 4px;
   cursor: pointer;
   border: 3px solid var(--border);
+  box-shadow: 
+    inset 2px 2px var(--btn-bg-primary-highlight),
+    inset -2px -2px var(--btn-bg-primary-shadow),
+    2px 2px #7F708A;
 }
-.zone-arrow:hover{ background: var(--tab-bg-hover, #CED0D9); }
+.zone-arrow:hover{ 
+  background: var(--btn-bg-primary-hover);
+  box-shadow: 
+    inset 2px 2px var(--btn-bg-primary-highlight-hover),
+    inset -2px -2px var(--btn-bg-primary-shadow-hover),
+    2px 2px #7F708A;
+}
 .zone-label{
   text-align: center;
-  font: 700 16px var(--font, system-ui);
+  font: 700 18px var(--font, system-ui);
 }
 
 .collection{
   display: grid;
   border: 3px solid var(--border);
-  padding: 12px;
-  gap: 16px
+  border-radius: 4px;
+  padding: 10px;
+  gap: 16px;
+  background-color: #fff;
+  box-shadow: 
+    2px 2px #7F708A,
+    inset -2px -2px #9BABB2;
 }
 
 .title-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  font: 700 14px var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 4px 4px 4px;
 }
 
 .heading {
@@ -282,7 +350,7 @@ html, body, .root {
 
 .total {
   text-align: right;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 #normal-row{
@@ -290,13 +358,12 @@ html, body, .root {
 }
 
 #milestone-row{
-  grid-template-rows: auto auto;
-  margin-top: 16px;
+  grid-template-rows: auto auto; 
   gap: 4px;
 }
 
 .desc{
-  font: 700 16px var(--font);
+  font: 700 18px var(--font);
   text-align: right;
 }
 
@@ -317,8 +384,7 @@ html, body, .root {
   height: 64px;
   width: 64px;
   border: 3px solid var(--border, #000);
-  background: var(--bg-hover);
-  border-radius: 2px;
+  border-radius: 4px;
   /* placeholder isi tengah */
   display: flex;
   align-items: center;
@@ -328,15 +394,18 @@ html, body, .root {
 
 .fish-card .fish-count {
   position: absolute;
-  bottom: 0px;
+  bottom: 2px;
   right: 2px;
   padding: 2px 2px;
-  min-width: 14px;
+  min-width: 16px;
+  min-height: 12px;
   text-align: center;
-  font: 700 12px var(--font, system-ui);
+  font-size: 12px;
+  font-weight: 900;
   color: var(--text);
   border-radius: 2px;
   pointer-events: none; /* biar klik tetap ke kartu */
+  background: #fbff86;
 }
 
 .fish-card svg {
@@ -344,36 +413,49 @@ html, body, .root {
 }
 
 .fish-card.is-owned  { 
-  background: var(--bg); 
+  background: #EAEFF2; 
+  box-shadow: 
+    inset 2px 2px #fff,
+    inset -2px -2px #C1CDD3,
+    2px 2px #9BABB2;
   color: var(--text); 
   font: 700 12px var(--font);
   word-break:break-all;
 }
 
 .fish-card.is-locked { 
-  background: var(--bg-hover); 
+  background: #C1CDD3; 
+  box-shadow: 
+    inset -2px -2px #738F9B,
+    inset 2px 2px #EAEFF2,
+    2px 2px #9BABB2;
   color: var(--text); 
-  font: 700 14px var(--font);
+  font: 700 16px var(--font);
 }
 
 /* --- Hover state (kamu bebas atur font/background/border di sini) --- */
 .fish-card:hover{
   /* default hover (kalau mau kasih untuk semua) */
   transform: translateY(-1px);
-  box-shadow: 2px 2px 0 0 var(--border);
+  box-shadow: 
+    4px 4px #000;
 }
 
 .fish-card.is-owned:hover{
-  background: var(--bg);        /* bg saat hover */
-  border-color: var(--border);      /* border saat hover */
-  color: #091a57;             /* font color saat hover */
+  background: #EAEFF2; 
+  box-shadow: 
+    inset 2px 2px #fff,
+    inset -2px -2px #C1CDD3,
+    2px 2px #000;
   transform: translateY(-2px);
 }
 
 .fish-card.is-locked:hover{
-  background: #E7E7E7;        /* hover locked */
-  border-color: #777;
-  /*color: #666;*/
+  background: #C1CDD3; 
+  box-shadow: 
+    inset -2px -2px #738F9B,
+    inset 2px 2px #EAEFF2,
+    2px 2px #000;
 }
 
 /* Fokus via keyboard (aksesibilitas) */
@@ -392,13 +474,15 @@ html, body, .root {
   white-space: nowrap;
 
   /* gaya bebas kamu: */
-  background: var(--bg);
-  font: 700 14px var(--font);
-  border: 3px solid var(--border);
-  border-radius: 2px;
+  background: #fbff86;
+  font-size: 16px;
+  color: #7A3045;
+  border: 3px solid #CD683D;
+  border-radius: 4px;
   padding: 4px 12px 6px 12px;
   z-index: 20;
   pointer-events: none;
+  box-shadow: inset -2px -2px #FBB954;
 }
 
 /* segitiga (arrow) */
@@ -413,7 +497,7 @@ html, body, .root {
   width: 0px; height: 0px;
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
-  border-top: 6px solid var(--border); /* garis luar */
+  border-top: 6px solid #CD683D; /* garis luar */
 
   /* buat “isi” arrow di atas garis luar */
   box-shadow: 0 -3px 0 0 #111 inset; /* match bg tooltip */
@@ -422,15 +506,19 @@ html, body, .root {
 }
 
 /* biar tooltip boleh keluar saat aktif */
+/* jangan pernah bikin overflow-x visible */
 .panel.tooltip-open,
 .panel-view.tooltip-open {
-  overflow: visible;
+  overflow-x: hidden;
+  overflow-y: visible;
 }
+
 
 /* default: 1 baris untuk semua kartu */
 .fish-card[data-tooltip]:hover::after,
 .fish-card[data-tooltip]:focus-visible::after {
   white-space: nowrap;
+  display: block;
 }
 
 
@@ -453,11 +541,12 @@ html, body, .root {
   display: grid;
   grid-template-rows: auto auto;
   gap: 16px;
+  padding-top: 8px;
 }
 
 .title {
   text-align: center;
-  font: 700 16px var(--font);
+  font: 700 18px var(--font);
 }
 
 .summary-box {
@@ -472,10 +561,13 @@ html, body, .root {
   display: grid;
   grid-template-rows: auto 1fr;
   border: 3px solid var(--border);
-  background: var(--bg);
-  border-radius: 2px;
-  gap: 8px;
-  padding: 8px;
+  background: #fff;
+  border-radius: 4px;
+  gap: 16px;
+  padding: 12px 12px;
+  box-shadow: 
+    inset -2px -2px #9BABB2,
+    2px 2px #7F708A;
 }
 
 .summary-info {
@@ -497,49 +589,90 @@ html, body, .root {
 
 .history-list{
   display: grid;
-  gap: 8px;            /* jarak antar item */
+  background-color: #fff;
+  border: 3px solid var(--border); /* border hanya di item */
+  border-radius: 4px;
+  padding-top: 2px;
+  box-shadow: 
+    2px 2px #fff,
+    -2px 0px #fff,
+    0px -2px #7F708A,
+    inset 0px 2px #9BABB2;
 }
 
 .history-box{
   display: grid;
   grid-template-columns: auto 1fr; /* gambar | detail melar */
-  gap: 8px;
-  padding: 8px;
+  gap: 20px;
+  padding: 12px 16px;
   font: 700 14px var(--font);
-  border: 3px solid var(--border); /* border hanya di item */
-  background: var(--bg);
-  border-radius: 2px;
+  background: #fff;
+}
+
+/* ===== HISTORY ZEBRA STRIPES ===== */
+.history-list .history-box:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.history-list .history-box:nth-child(even) {
+  background-color: #eaeff2;
+}
+
+.history-list .history-box:nth-child(odd):hover {
+  background-color: #fff5b2;
+}
+
+.history-list .history-box:nth-child(even):hover {
+  background-color: #fff5b2;
+}
+
+/* Badge harus nempel ke tiap history row */
+.history-list .history-box{
+  position: relative;
 }
 
 .history-info {
   display: grid;
   gap: 8px;
+  color: #625565;
+  font-size: 14px;
 }
 
 .badge-new {
   position: absolute;
-  top: -10px;
+  top: -16px;
   right: -10px;
-  background: #000;
+  background: #AE2334;
   color: #fff;
-  font: 700 14px var(--font);
-  padding: 2px 6px 3px 6px;
+  letter-spacing: 1px;
+  font: 700 16px var(--font);
+  padding: 2px 8px 4px 10px;
   border: 3px solid var(--border);
-  border-radius: 2px;
+  border-radius: 4px;
   text-transform: uppercase;
+  box-shadow: 
+    inset 2px 2px #FB6B1D,
+    inset -2px -2px #7A3045;
   /* animasi kecil */
   transform: translateY(-2px);
   opacity: 0.95;
   transition: transform 300ms cubic-bezier(.16,1,.3,1), opacity 300ms cubic-bezier(.16,1,.3,1);
+  animation: badge-float 1.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes badge-float {
+  0%   { transform: translateY(-2px); }
+  50%  { transform: translateY(-6px); }
+  100% { transform: translateY(-2px); }
 }
 
 .fish-image {
   width: 64px;
   height: 64px;
-  display: flex;
   text-align: center;
-  align-items: center;
   border: 3px solid var(--border);
+  border-radius: 4px;
 }
 
 .fish-detail {
@@ -548,18 +681,50 @@ html, body, .root {
   font-size: 16px;
   align-items: center;
   gap: 8px;
+  color: #3E3546;
 }
 
 .fish-name {
   text-align: left;
-  font-size: 14px;
+  font-size: 16px;
+  color: #000;
 }
 
 .finish-minute {
   border: 3px solid var(--border);
+  padding-top: 1px;
+  color: #000;
+  border-radius: 4px;
   text-align: center;
-  width: 52px;
-  height: 28px;
+  width: 64px;
+  height: 32px; 
+  background-color: #FFBF5C;
+  box-shadow: 
+    inset 2px 2px #FBFF86,
+    inset -2px -2px #E6904E;
+}
+
+/* ===== HISTORY: fish thumbnail (NO BORDER) ===== */
+.history-box .fish-image{
+  width: 54px;
+  height: 54px;
+
+  border: none !important;     /* matiin border dari .fish-image global */
+  border-radius: 0;            /* kalau mau bener-bener flat */
+  background: transparent;     /* biar nggak ada “kotak putih” */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+.history-box .fish-image img.history-fish-sprite{
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;      /* center + tidak kepotong */
 }
 
 .history-empty {
@@ -584,34 +749,51 @@ html, body, .root {
   font: 700 12px var(--font);
 }
 
-.empty-tank {
+.panel-view #fish-tank {
   display: flex;
-  width: 100%;
-  height: 100%;
-  border-radius: 6px;
-  font: 700 16px var(--font);
   text-align: center;
   justify-content: center;
   align-items: center;
-  padding: 12px;
-  padding-top: 94px;
+}
+
+
+/* Khusus panel Fish Tank */
+/* HANYA ketika panel ini AKTIF (tidak hidden) */
+#fish-tank:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-tank {
+  font: 700 16px var(--font);
+  text-align: center;
+  justify-content: center;
 }
 
 /* optional */
 .zone-empty {
   display: grid;
   border: 3px solid var(--border);
-  border-radius: 2px;
-  gap: 8px;
+  border-radius: 4px;
+  gap: 16px;
   padding: 16px 16px;
   text-align: center;
+  background-color: #fff;
+  box-shadow: 
+    2px 2px #7F708A,
+    inset -2px -2px #9BABB2;
 }
+
 .zone-empty-title { 
-  font: 700 16px var(--font); 
+  font: 700 18px var(--font); 
   align-self: self-end;
 }
+
 .zone-empty-desc  { 
-  font: 700 12px var(--font); 
+  font-size: 14px;
+  font-weight: 700;
+  color: #3E3546;
   align-self: self-start;
 }
 
@@ -619,19 +801,6 @@ html, body, .root {
 .zone-arrow:disabled {
   opacity: .5;
   pointer-events: none;
-}
-
-/* ===== Shared hover like fish-card (untuk fish-card & history-box) ===== */
-/* === Solid hover untuk history-box (tanpa blur) === */
-.history-box {
-  position: relative; /* supaya top bekerja */
-  will-change: top, box-shadow;
-  transition: top 120ms ease-out, box-shadow 120ms ease-out;
-}
-
-.history-box:hover {
-  top: -2px;                   
-  box-shadow: 2px 2px 0 0 var(--border);
 }
 
 /* Fokus keyboard tetap jelas */
@@ -647,7 +816,6 @@ html, body, .root {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 5px;
   font: 700 16px var(--font);
 }
 
@@ -658,19 +826,27 @@ html, body, .root {
   display: grid;
   place-items: center;
   border: 3px solid var(--border);
-  border-radius: 2px;
-  background: var(--bg);              /* putih */
+  border-radius: 4px;
+  background: var(--btn-bg-primary);              /* putih */
   color: var(--text, #000);           /* hitam */
   font: 700 14px var(--font);
   cursor: pointer;
   user-select: none;
+  box-shadow: 
+    inset 2px 2px #fff,
+    inset -2px -2px #9BABB2,
+    2px 2px #7F708A;
 }
 
 /* Hover (semua tombol, kecuali disabled) */
 .pager-btn:hover:not([disabled]),
 .pager-ellipsis-btn:hover:not([disabled]) {
-  background: var(--bg-hover);        /* abu hover */
-  color: var(--text, #000);           /* tetap hitam */
+  background: var(--btn-bg-primary-hover);        /* abu hover */
+  color: var(--btn-text-primary-hover);           /* tetap hitam */
+  box-shadow: 
+    inset 2px 2px var(--btn-bg-primary-highlight-hover),
+    inset -2px -2px var(--btn-bg-primary-shadow-hover),
+    2px 2px #7F708A;;
 }
 
 /* Press effect */
@@ -689,15 +865,21 @@ html, body, .root {
 /* Selected/aktif (angka halaman saat ini) */
 .pager-btn.is-active,
 .pager-btn[aria-current="page"] {
-  background: #000;   /* hitam */
-  color: #fff;        /* teks putih */
+  background: var(--btn-bg-primary-hover);
+  box-shadow: 
+    inset 2px 2px var(--btn-bg-primary-highlight-hover),
+    inset -2px -2px var(--btn-bg-primary-shadow-hover),
+    2px 2px #7F708A;;
 }
 
 /* Selected + hover → kembali ke hover style umum */
 .pager-btn.is-active:hover,
 .pager-btn[aria-current="page"]:hover {
-  background: var(--bg-hover);
-  color: var(--text, #000);
+  background: var(--btn-bg-primary);
+  box-shadow: 
+    inset 2px 2px #fff,
+    inset -2px -2px #9BABB2,
+    2px 2px #7F708A;
 }
 
 /* Fokus keyboard */
@@ -707,18 +889,61 @@ html, body, .root {
   outline-offset: 2px;
 }
 
+
 /* Khusus tombol “…”: border 80% opacity */
 /* Tulis DI BAWAH blok .pager-btn, .pager-ellipsis-btn */
 .pager-ellipsis-btn {
-  border: 3px solid rgba(0,0,0,1);
   width: 32px;
   height: 32px;
   display: grid;
   place-items: center;
-  border-radius: 2px;
-  background: var(--bg);              /* putih */
+  border: 3px solid var(--border);
+  border-radius: 4px;
+  background: var(--btn-bg-primary);              /* putih */
   color: var(--text, #000);           /* hitam */
   font: 700 14px var(--font);
   cursor: pointer;
   user-select: none;
+  box-shadow: 
+    inset 2px 2px #fff,
+    inset -2px -2px #9BABB2,
+    2px 2px #7F708A;
+}
+
+/* ======================================
+   ANIMATED FISH BACKGROUND (INSIDE WINDOW)
+   ====================================== */
+/* Background di dalam main-card */
+.main-card {
+  position: relative; /* Penting */
+  overflow: hidden;   /* biar bg tidak keluar */
+}
+
+.bg-animated {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  background-image: url("assets/BG/fish-bg.png");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  animation: fishDiagonal 14s linear infinite;
+  image-rendering: pixelated;
+
+  pointer-events: none;
+
+  z-index: 0;   /* di belakang konten lain tapi TETAP DI ATAS bg-color */
+}
+
+/* Konten main-card di depan background */
+.main-card > *:not(.bg-animated) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Animasi diagonal */
+@keyframes fishDiagonal {
+  from { background-position: 0 0; }
+  to   { background-position: 256px -256px; }
 }

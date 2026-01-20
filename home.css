@@ -37,6 +37,9 @@ html, body, .root {
   background: transparent; /* biar bayangan bisa kelihatan ke desktop */
   position: relative;
   font: var(--font);
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
 }
 
 .window-frame {
@@ -74,8 +77,8 @@ html, body, .root {
   border-radius: 2px;
   overflow: hidden;
   box-shadow: 
-    2px 2px var(--bg-shadow),
-    -2px -2px var(--bg-shadow);
+    2px 2px #ffffff,
+    -2px -2px #ffffff;
 }
 
 .anim-layer {
@@ -122,6 +125,7 @@ html, body, .root {
 
 .logo img{
   display: block;
+  -webkit-user-drag: none;
 }
 
 .tagline {

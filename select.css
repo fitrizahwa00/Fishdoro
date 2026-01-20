@@ -7,7 +7,7 @@
   --bg-hover: #CED0D9;
   --border: #000000;
   --card: #625565;    /* panel */
-  --text: #2E222F;    /* near-white */
+  --text: #000;    /* near-white */
 
   --font: "8-bit Operator+";
 
@@ -36,7 +36,7 @@
   --btn-text-secondary-hover: #2e222f;
 
   --tab-bg: #E3DBD0;
-  --tab-bg-hover: #C7DCD0;
+  --tab-bg-hover: #D9B38A;
   --tab-bg-default: #9BABB2;
 }
 
@@ -94,8 +94,8 @@ html, body, .root {
   border-radius: 2px;
   min-height: 0;
   box-shadow: 
-    2px 2px #9BABB2,
-    -2px -2px #9BABB2;
+    2px 2px #ffffff,
+    -2px -2px #ffffff;
 }
 
 /* Buttons */
@@ -135,6 +135,7 @@ html, body, .root {
   border-radius: 4px;
   box-shadow: 2px 2px var(--border);
   width: fit-content;
+  background: var(--btn-bg-primary-frame);
 }
 
 .primary {
@@ -165,20 +166,6 @@ html, body, .root {
   font-size: 14px;                /* ganti ukuran font */
   padding: 4px 16px 6px 16px;     /* ganti padding */              /* kalau mau fixed height */
   -webkit-app-region: no-drag;    /* biar bisa diklik di Electron */
-}
-
-#left-button, #right-button{
-  background-color: var(--btn-bg-primary-frame);
-}
-
-#left-button:hover, #right-button:hover{
-  background-color: var(--btn-bg-primary-frame-hover);
-}
-
-
-/*khusus button start fishing*/
-#primary-button{
-  background: var(--btn-bg-secondary-frame);
 }
 
 #action-start-timer {
@@ -255,7 +242,6 @@ html, body, .root {
   position: relative;
   z-index: 3;
   background: var(--tab-bg);
-
 }
 
 /* ------- panel bingkai ------- */
@@ -367,15 +353,20 @@ html, body, .root {
 .tip-icon[data-tooltip]::after{
   content: attr(data-tooltip);
   position: absolute;
-  left: -112px;
-  bottom: calc(100% + 48px);           /* tampil di atas ikon */
+  left: -110px;
+  bottom: calc(100% + 54px);           /* tampil di atas ikon */
   transform: translateX(-50%) translateY(0);
-  background: #ffffff;
-  color: var(--text);
-  font: 700 14px var(--font);
-  border: 3px solid var(--border);
+  background: #fbff86;
+  border: 3px solid #CD683D;
+  border-radius: 4px;
+  color: #7A3045;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  word-spacing: 2px;
+  /*border: 3px solid var(--border);*/
   border-radius: 2px;
-  padding: 16px 16px;
+  padding: 10px 18px;
   text-align: left;
   white-space: pre-line;              /* hormati '\n' jadi 3 baris */
   line-height: 1.5;
@@ -384,21 +375,25 @@ html, body, .root {
   opacity: 0;
   pointer-events: none;
   transition: opacity 140ms ease-out, transform 140ms ease-out;
-  z-index: 9999;
+  z-index: 9998;
+  box-shadow: 
+    inset -2px -2px #FBB954,
+    2px 2px #7F708A;
+  ;
 }
 .tip-icon[data-tooltip]::before{
   content: "";
   position: absolute;                 /* ⬅️ absolute, bukan relative */
   left: 2px;
-  bottom: calc(100% + 46px);
+  bottom: calc(100% + 50px);
   /*transform: translateX(-50%);*/
   width: 0; height: 0;
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
-  border-top: 6px solid var(--border);
+  border-top: 6px solid #CD683D;
   opacity: 0;
   transition: opacity 140ms ease-out;
-  z-index: 9998;
+  z-index: 9999;
 }
 .tip-icon:hover::after,
 .tip-icon:focus-visible::after{

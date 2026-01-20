@@ -34,6 +34,9 @@ function createWindow() {
     skipTaskbar: false,     // harus tampil di taskbar supaya bisa minimize
     title: 'Fishdoro',      // bantu asosiasi di taskbar
 
+     // ✅ pakai .ico (Windows)
+    icon: path.join(__dirname, "assets/icon/fishdoro.ico"),
+
     webPreferences: {
       contextIsolation: true,
       preload: path.join(__dirname, 'preload.js'),

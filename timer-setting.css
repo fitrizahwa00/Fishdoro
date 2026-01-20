@@ -9,7 +9,7 @@
   --bg-hover: #E3DBD0;
   --border: #000000;
   --card: #E3DBD0;
-  --text: #2E222F;
+  --text: #000;
 
   /* Font */
   --font: "8-bit Operator+";
@@ -45,10 +45,10 @@
   --tab-bg-active: #CED0D9;
 
   /* Slider */
-  --slider-track-height: 8px;
+  --slider-track-height: 10px;
   --slider-track-radius: 2px;
   --slider-track-color: #e3e5ea;
-  --slider-thumb-size: 20px;
+  --slider-thumb-size: 24px;
   --slider-thumb-radius: calc(var(--slider-thumb-size) / 2);
   --slider-thumb-color: #111;
   --slider-thumb-bg: #fff;
@@ -107,8 +107,8 @@ html, body, .root {
   border-radius: 2px;
   min-height: 0;
   box-shadow: 
-    2px 2px #9BABB2,
-    -2px -2px #9BABB2;
+    2px 2px #ffffff,
+    -2px -2px #ffffff;
 }
 
 /* ===== Buttons ===== */
@@ -247,7 +247,7 @@ html, body, .root {
   font: 700 14px var(--font);
   border: 3px solid var(--border);
   padding: 4px 12px 4px 12px;
-  border-radius: 2px;
+  border-radius: 4px;
   width: 84px;
   height: 36px;
   text-align: center;
@@ -255,7 +255,7 @@ html, body, .root {
   box-shadow: 
     2px 2px #FFFFFF,
     -2px -2px #FFFFFF,
-    inset 2px 2px #AB947A;
+    inset 2px 2px #9BABB2;
 }
 
 .slider-value[contenteditable="true"]:focus-visible {
@@ -279,8 +279,8 @@ html, body, .root {
 .custom-slider {
   position: relative;
   display: grid;
-  padding-bottom: 8px;
-  padding-top: 4px;
+  padding-bottom: 12px;
+  padding-top: 6px;
 }
 
 /* Track + fill */
@@ -289,14 +289,18 @@ html, body, .root {
   height: var(--slider-track-height);
   border: 3px solid var(--border);
   border-radius: var(--slider-track-radius);
-  background: #9BABB2;
+  background: #C1CDD3;
+  box-shadow: 
+   2px 2px #fff,
+   -2px -2px #fff;
 }
 
 .slider-fill {
   position: absolute;
   left: 0; top: 0; bottom: 0;
   width: 0%;
-  background: #7F708A; /* kalau mau ganti warna “progress” */
+  background: #1D4759; /* kalau mau ganti warna “progress” */
+  box-shadow: inset 0px 2px #738F9B;
 }
 
 /* Knob/handle HTML */
@@ -309,6 +313,9 @@ html, body, .root {
   border-radius: 50%;
   border: 3px solid var(--slider-thumb-color);
   background: var(--slider-thumb-bg);
+  box-shadow: 
+    inset -2px -2px #C1CDD3,
+    0px 2px #7F708A;
   cursor: grab;
   z-index: 1;
 }
@@ -342,11 +349,14 @@ html, body, .root {
 }
 .panel::-webkit-scrollbar-thumb{
   background: #625565;
+  box-shadow: 
+    inset 0px 4px #7F708A,
+    inset 0px -4px #7F708A;
   border: 3px solid #000;
   border-right: none;
 }
-.panel::-webkit-scrollbar-thumb:hover{ background: #bfc2cc; }
-.panel::-webkit-scrollbar-thumb:active{ background: #aeb2bd; }
+.panel::-webkit-scrollbar-thumb:hover{ background: #7F708A; }
+.panel::-webkit-scrollbar-thumb:active{ background: #7F708A; }
 .panel::-webkit-scrollbar-corner{ background: transparent; }
 
 /* Sembunyikan isi panel saat hydrate */
